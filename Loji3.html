@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Gorgeous</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            transition: background 1.5s ease;
+        }
+        
+        body.garden-mode {
+            background: linear-gradient(to bottom, #0d0419, #1a0a2a);
+        }
+        
+        .gateway {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .gateway.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-50px);
+        }
+        
+        .title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #7f00ff, #f0f0f0, #9A7BC5, #fffb00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: neonGradient 4s ease infinite;
+            text-shadow: 0 0 10px rgba(159, 91, 255, 0.5),
+                         0 0 20px rgba(159, 91, 255, 0.3),
+                         0 0 30px rgba(159, 91, 255, 0.2);
+            line-height: 1.2;
+        }
+        
+       .heart {
+    color: #D8A7FF;
+    display: inline-block;
+    transform: scale(1.5);
+    text-shadow: 0 0 15px #D8A7FF;
+    animation: heartbeat 1.5s infinite;
+}
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            margin-bottom: 3rem;
+            color: #B7A0FF;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            text-shadow: 0 0 5px rgba(183, 160, 255, 0.7);
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .enter-btn {
+            position: relative;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: transparent;
+            color: #B7A0FF;
+            border: 2px solid #9A7BC5;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(159, 91, 255, 0.4),
+                        inset 0 0 10px rgba(159, 91, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .enter-btn:hover {
+            color: #fff;
+            box-shadow: 0 0 25px rgba(159, 91, 255, 0.7),
+                        0 0 40px rgba(159, 91, 255, 0.4),
+                        inset 0 0 15px rgba(159, 91, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .enter-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(159, 91, 255, 0.4), transparent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        
+        .enter-btn:hover:before {
+            left: 100%;
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #9A7BC5;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 6s linear infinite;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            color: #ff0066;
+            text-shadow: 0 0 10px #ff0066;
+            animation: floatHearts 8s linear infinite;
+        }
+        
+        /* الرسالة */
+        .message-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        
+        .message-container.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .message {
+            background: linear-gradient(to bottom, #1a0a2a, #0d0419);
+            border: 2px solid #9A7BC5;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(159, 91, 255, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.5s ease;
+        }
+        
+        .message-container.visible .message {
+            transform: scale(1);
+        }
+        .message {
+    background: rgba(26, 10, 42, 0.15);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(159, 91, 255, 0.25);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 
+        0 0 30px rgba(159, 91, 255, 0.3),
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 0 30px rgba(255, 255, 255, 0.1);
+    transform: scale(0.9);
+    transition: transform 0.5s ease;
+    position: relative;
+}
+
+.message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(159, 91, 255, 0.08) 0%, 
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(183, 160, 255, 0.05) 100%);
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.message h2 {
+    color: #B7A0FF;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(183, 160, 255, 0.7);
+}
+
+.message p {
+    color: #E6E6FA;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+}
+
+.message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+                rgba(159, 91, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: -1;
+}
+        .message h2 {
+            color: #B7A0FF;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(183, 160, 255, 0.7);
+        }
+        
+        .message p {
+            color: #E6E6FA;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .close-btn {
+            background: transparent;
+            color: #ff99cc;
+            border: 1px solid #ff66b2;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 102, 178, 0.2);
+            box-shadow: 0 0 15px rgba(255, 102, 178, 0.5);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes neonGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1.5);
+            }
+            50% {
+                transform: scale(1.8);
+            }
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            width: 100%;
+            text-align: center;
+            color: #7A5AC4;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: opacity 1s ease;
+        }
+
+        .footer.hidden {
+            opacity: 0;
+        }
+
+        /* أنماط الوردة */
+        .flowers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease;
+            z-index: 5;
+        }
+        
+        .flowers.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .flower-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flower {
+            position: absolute;
+            transform-origin: bottom center;
+            z-index: 10;
+            --fl-speed: 0.8s;
+        }
+        
+        .flower--1 {
+            animation: moving-flower-1 4s linear infinite;
+            bottom: 10vmin;
+            left: 30%;
+        }
+        
+        .flower--1 .flower__line {
+            height: 70vmin;
+            animation-delay: 0.3s;
+        }
+        
+        .flower--2 {
+            left: 50%;
+            bottom: 5vmin;
+            transform: rotate(30deg);
+            animation: moving-flower-2 4s linear infinite;
+        }
+        
+        .flower--2 .flower__line {
+            height: 60vmin;
+            animation-delay: 0.8s;
+        }
+        
+        .flower--3 {
+            left: 70%;
+            bottom: 15vmin;
+            transform: rotate(-15deg);
+            animation: moving-flower-3 4s linear infinite;
+        }
+        
+        .flower__leafs {
+            position: relative;
+            animation: blooming-flower 2s backwards;
+        }
+        
+        .flower__leafs--1 {
+            animation-delay: 1.1s;
+        }
+        
+        .flower__leafs--2 {
+            animation-delay: 1.4s;
+        }
+        
+        .flower__leafs--3 {
+            animation-delay: 1.7s;
+        }
+        
+        .flower__leafs::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -100%);
+            width: 8vmin;
+            height: 8vmin;
+            background-color: #9E7BB5;
+            filter: blur(10vmin);
+        }
+        
+        .flower__leaf {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 8vmin;
+            height: 11vmin;
+            border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+            background-color: #9A7BC5;
+            background-image: linear-gradient(to top, #8E6BAF, #B7A0FF);
+            transform-origin: bottom center;
+            opacity: 0.9;
+            box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+        }
+        
+        .flower__leaf--1 {
+            transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
+        }
+        
+        .flower__leaf--2 {
+            transform: translate(-50%, -4%) rotateX(40deg);
+        }
+        
+        .flower__leaf--3 {
+            transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
+        }
+        
+        .flower__leaf--4 {
+            width: 8vmin;
+            height: 8vmin;
+            transform-origin: bottom left;
+            border-radius: 4vmin 10vmin 4vmin 4vmin;
+            transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+            background-image: linear-gradient(to top, #7A5AC4, #B7A0FF);
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        .flower__white-circle {
+            position: absolute;
+            left: -3.5vmin;
+            top: -3vmin;
+            width: 9vmin;
+            height: 4vmin;
+            border-radius: 50%;
+            background-color: #fff;
+        }
+        
+        .flower__white-circle::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            border-radius: inherit;
+            background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(112.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(112.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(22.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(22.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(157.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), linear-gradient(90deg, #ffeb12, #ffce00);
+        }
+        
+        .flower__line {
+            height: 55vmin;
+            width: 1.5vmin;
+            background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)), linear-gradient(to top, transparent 10%, #5E4B8B, #7A5AC4);
+            box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+            animation: grow-flower-tree 4s backwards;
+        }
+        
+        .flower__line__leaf {
+            --w: 7vmin;
+            --h: calc(var(--w) + 2vmin);
+            position: absolute;
+            top: 20%;
+            left: 90%;
+            width: var(--w);
+            height: var(--h);
+            border-top-right-radius: var(--h);
+            border-bottom-left-radius: var(--h);
+            background-image: linear-gradient(to top, #5E4B8B66, #7A5AC4);
+        }
+        
+        .flower__line__leaf--1 {
+            transform: rotate(70deg) rotateY(30deg);
+        }
+        
+        .flower__line__leaf--2 {
+            top: 45%;
+            transform: rotate(70deg) rotateY(30deg);
+        }
+        
+        .flower__line__leaf--3, .flower__line__leaf--4, .flower__line__leaf--6 {
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0;
+            border-top-left-radius: var(--h);
+            border-bottom-right-radius: var(--h);
+            left: -460%;
+            top: 12%;
+            transform: rotate(-70deg) rotateY(30deg);
+        }
+        
+        .flower__line__leaf--4 {
+            top: 40%;
+        }
+        
+        .flower__line__leaf--5 {
+            top: 0;
+            transform-origin: left;
+            transform: rotate(70deg) rotateY(30deg) scale(0.6);
+        }
+        
+        .flower__line__leaf--6 {
+            top: -2%;
+            left: -450%;
+            transform-origin: right;
+            transform: rotate(-70deg) rotateY(30deg) scale(0.6);
+        }
+        
+        .flower__light {
+            position: absolute;
+            bottom: 0vmin;
+            width: 1vmin;
+            height: 1vmin;
+            background-color: #fffb00;
+            border-radius: 50%;
+            filter: blur(0.2vmin);
+            animation: light-ans 4s linear infinite backwards;
+        }
+        
+        .flower__light:nth-child(odd) {
+            background-color: #7557bb;
+        }
+        
+        .flower__light--1 {
+            left: -2vmin;
+            animation-delay: 1s;
+        }
+        
+        .flower__light--2 {
+            left: 3vmin;
+            animation-delay: 0.5s;
+        }
+        
+        .flower__light--3 {
+            left: -6vmin;
+            animation-delay: 0.3s;
+        }
+        
+        .flower__light--4 {
+            left: 6vmin;
+            animation-delay: 0.9s;
+        }
+        
+        .flower__light--5 {
+            left: -1vmin;
+            animation-delay: 1.5s;
+        }
+        
+        .flower__light--6 {
+            left: -4vmin;
+            animation-delay: 3s;
+        }
+        
+        .flower__light--7 {
+            left: 3vmin;
+            animation-delay: 2s;
+        }
+        
+        .flower__light--8 {
+            left: -6vmin;
+            animation-delay: 3.5s;
+        }
+        
+        /* العشب */
+        .flower__grass {
+            --c: #5f15aa;
+            --line-w: 1.5vmin;
+            position: absolute;
+            bottom: 12vmin;
+            left: -7vmin;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            z-index: 20;
+            transform-origin: bottom center;
+            transform: rotate(-48deg) rotateY(40deg);
+        }
+        
+        .flower__grass--1 {
+            animation: moving-grass 2s linear infinite;
+        }
+        
+        .flower__grass--2 {
+            left: 2vmin;
+            bottom: 10vmin;
+            transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+            opacity: 0.8;
+            z-index: 0;
+            animation: moving-grass--2 1.5s linear infinite;
+        }
+        
+        .flower__grass--top {
+            width: 7vmin;
+            height: 10vmin;
+            border-top-right-radius: 100%;
+            border-right: var(--line-w) solid var(--c);
+            transform-origin: bottom center;
+            transform: rotate(-2deg);
+        }
+        
+        .flower__grass--bottom {
+            margin-top: -2px;
+            width: var(--line-w);
+            height: 25vmin;
+            background-image: linear-gradient(to top, transparent, var(--c));
+        }
+        
+        .flower__grass__leaf {
+            --size: 10vmin;
+            position: absolute;
+            width: calc(var(--size) * 2.1);
+            height: var(--size);
+            border-top-left-radius: var(--size);
+            border-top-right-radius: var(--size);
+            background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+            z-index: 100;
+        }
+        
+        .flower__grass__leaf--1 {
+            top: -6%;
+            left: 30%;
+            --size: 6vmin;
+            transform: rotate(-20deg);
+            animation: growing-grass-ans--1 2s 2.6s backwards;
+        }
+        
+        .flower__grass__leaf--2 {
+            top: -5%;
+            left: -110%;
+            --size: 6vmin;
+            transform: rotate(10deg);
+            animation: growing-grass-ans--2 2s 2.4s linear backwards;
+        }
+        
+        .flower__grass__leaf--3 {
+            top: 5%;
+            left: 60%;
+            --size: 8vmin;
+            transform: rotate(-18deg) rotateX(-20deg);
+            animation: growing-grass-ans--3 2s 2.2s linear backwards;
+        }
+        
+        .flower__grass__leaf--4 {
+            top: 6%;
+            left: -135%;
+            --size: 8vmin;
+            transform: rotate(2deg);
+            animation: growing-grass-ans--4 2s 2s linear backwards;
+        }
+        
+        .flower__grass__leaf--5 {
+            top: 20%;
+            left: 60%;
+            --size: 10vmin;
+            transform: rotate(-24deg) rotateX(-20deg);
+            animation: growing-grass-ans--5 2s 1.8s linear backwards;
+        }
+        
+        .flower__grass__leaf--6 {
+            top: 22%;
+            left: -180%;
+            --size: 10vmin;
+            transform: rotate(10deg);
+            animation: growing-grass-ans--6 2s 1.6s linear backwards;
+        }
+        
+        .flower__grass__leaf--7 {
+            top: 39%;
+            left: 70%;
+            --size: 10vmin;
+            transform: rotate(-10deg);
+            animation: growing-grass-ans--7 2s 1.4s linear backwards;
+        }
+        
+        .flower__grass__leaf--8 {
+            top: 40%;
+            left: -215%;
+            --size: 11vmin;
+            transform: rotate(10deg);
+            animation: growing-grass-ans--8 2s 1.2s linear backwards;
+        }
+        
+        .flower__grass__overlay {
+            position: absolute;
+            top: -10%;
+            right: 0%;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            filter: blur(1.5vmin);
+            z-index: 100;
+        }
+        
+        @keyframes light-ans {
+            0% {
+                opacity: 0;
+                transform: translateY(0vmin);
+            }
+            25% {
+                opacity: 1;
+                transform: translateY(-5vmin) translateX(-2vmin);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-15vmin) translateX(2vmin);
+                filter: blur(0.2vmin);
+            }
+            75% {
+                transform: translateY(-20vmin) translateX(-2vmin);
+                filter: blur(0.2vmin);
+            }
+            100% {
+                transform: translateY(-30vmin);
+                opacity: 0;
+                filter: blur(1vmin);
+            }
+        }
+        
+        @keyframes moving-flower-1 {
+            0%, 100% {
+                transform: rotate(2deg);
+            }
+            50% {
+                transform: rotate(-2deg);
+            }
+        }
+        
+        @keyframes moving-flower-2 {
+            0%, 100% {
+                transform: rotate(18deg);
+            }
+            50% {
+                transform: rotate(14deg);
+            }
+        }
+        
+        @keyframes moving-flower-3 {
+            0%, 100% {
+                transform: rotate(-18deg);
+            }
+            50% {
+                transform: rotate(-20deg) rotateY(-10deg);
+            }
+        }
+        
+        @keyframes blooming-leaf-right {
+            0% {
+                transform-origin: left;
+                transform: rotate(70deg) rotateY(30deg) scale(0);
+            }
+        }
+        
+        @keyframes blooming-leaf-left {
+            0% {
+                transform-origin: right;
+                transform: rotate(-70deg) rotateY(30deg) scale(0);
+            }
+        }
+        
+        @keyframes grow-flower-tree {
+            0% {
+                height: 0;
+                border-radius: 1vmin;
+            }
+        }
+        
+        @keyframes blooming-flower {
+            0% {
+                transform: scale(0);
+            }
+        }
+        
+        @keyframes moving-grass {
+            0%, 100% {
+                transform: rotate(-48deg) rotateY(40deg);
+            }
+            50% {
+                transform: rotate(-50deg) rotateY(40deg);
+            }
+        }
+        
+        @keyframes moving-grass--2 {
+            0%, 100% {
+                transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+            }
+            50% {
+                transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+            }
+        }
+        
+        @keyframes growing-grass-ans--1 {
+            0% {
+                transform-origin: bottom left;
+                transform: rotate(-20deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--2 {
+            0% {
+                transform-origin: bottom right;
+                transform: rotate(10deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--3 {
+            0% {
+                transform-origin: bottom left;
+                transform: rotate(-18deg) rotateX(-20deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--4 {
+            0% {
+                transform-origin: bottom right;
+                transform: rotate(2deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--5 {
+            0% {
+                transform-origin: bottom left;
+                transform: rotate(-24deg) rotateX(-20deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--6 {
+            0% {
+                transform-origin: bottom right;
+                transform: rotate(10deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--7 {
+            0% {
+                transform-origin: bottom left;
+                transform: rotate(-10deg) scale(0);
+            }
+        }
+        
+        @keyframes growing-grass-ans--8 {
+            0% {
+                transform-origin: bottom right;
+                transform: rotate(10deg) scale(0);
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* عناصر التحكم في الصوت */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #9A7BC5;
+        }
+        
+        .audio-control:hover {
+            background: rgba(159, 91, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .audio-control i {
+            font-size: 24px;
+            color: #B7A0FF;
+        }
+        
+        /* عناصر إضافية للحديقة */
+        .garden-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* زر العودة */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            color: #B7A0FF;
+            border: 1px solid #9A7BC5;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+        
+        .back-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* تأثيرات الكتابة */
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #B7A0FF;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #B7A0FF; }
+        }
+        
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .gateway {
+                padding: 1rem;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .enter-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .flower--1 {
+                left: 10%;
+            }
+            
+            .flower--3 {
+                left: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gateway" id="gateway">
+        <h1 class="title">HAPPY BIRTHDAY <span class="heart"><3</span><br>GORGEOUS</h1>
+        <p class="subtitle">May your special day be as radiant and beautiful as you are filled with joy and magical moments</p>
+        
+        <div class="btn-container">
+            <button class="enter-btn" id="enterBtn">this is for tou hun </button>
+            <button class="enter-btn" id="messageBtn">READ MESSAGE</button>
+        </div>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="footer">
+        <p>Made with love for your special day</p>
+    </div>
+
+    <!-- الرسالة -->
+    <div class="message-container" id="messageContainer">
+        <div class="message">
+            <h2>To My Gorgeous</h2>
+            <p>On your special day, I want you to know how incredibly amazing you are and I’m so lucky to have you in my life and yeah Miss Good Vibes Your music taste always hits .</p>
+            <p>May this year bring you endless joy, laughter, and all the happiness you deserve. You are not just a year older, but a year better </p>
+            <p>Thank you for being you - the most wonderful person I know May your day be as bright and beautiful as you are</p>
+            <p>With all my love</p>
+            <p>yousef|joe!</p>
+            <button class="close-btn" id="closeMessage">Close</button>
+        </div>
+    </div>
+
+    <!-- محتوى الوردة -->
+    <div class="flowers" id="flowers">
+        <div class="flower-container">
+            <div class="flower flower--1">
+                <div class="flower__leafs flower__leafs--1">
+                    <div class="flower__leaf flower__leaf--1"></div>
+                    <div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div>
+                    <div class="flower__leaf flower__leaf--4"></div>
+                    
+                    <div class="flower__white-circle"></div>
+            
+                    <div class="flower__light flower__light--1"></div>
+                    <div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div>
+                    <div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div>
+                    <div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div>
+                    <div class="flower__light flower__light--8"></div>
+            
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div>
+                    <div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div>
+                    <div class="flower__line__leaf flower__line__leaf--4"></div>
+                    <div class="flower__line__leaf flower__line__leaf--5"></div>
+                    <div class="flower__line__leaf flower__line__leaf--6"></div>
+                </div>
+            </div>
+            
+            <div class="flower flower--2">
+                <div class="flower__leafs flower__leafs--2">
+                    <div class="flower__leaf flower__leaf--1"></div>
+                    <div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div>
+                    <div class="flower__leaf flower__leaf--4"></div>
+                    <div class="flower__white-circle"></div>
+            
+                    <div class="flower__light flower__light--1"></div>
+                    <div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div>
+                    <div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div>
+                    <div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div>
+                    <div class="flower__light flower__light--8"></div>
+            
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div>
+                    <div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div>
+                    <div class="flower__line__leaf flower__line__leaf--4"></div>
+                </div>
+            </div>
+            
+            <div class="flower flower--3">
+                <div class="flower__leafs flower__leafs--3">
+                    <div class="flower__leaf flower__leaf--1"></div>
+                    <div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div>
+                    <div class="flower__leaf flower__leaf--4"></div>
+                    <div class="flower__white-circle"></div>
+            
+                    <div class="flower__light flower__light--1"></div>
+                    <div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div>
+                    <div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div>
+                    <div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div>
+                    <div class="flower__light flower__light--8"></div>
+            
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div>
+                    <div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div>
+                    <div class="flower__line__leaf flower__line__leaf--4"></div>
+                </div>
+            </div>
+
+            <!-- العشب -->
+            <div class="growing-grass">
+                <div class="flower__grass flower__grass--1">
+                    <div class="flower__grass--top"></div>
+                    <div class="flower__grass--bottom"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                    <div class="flower__grass__overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- عناصر التحكم -->
+    <div class="audio-control" id="audioControl">
+        <i class="fas fa-volume-mute"></i>
+    </div>
+    
+    <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+
+    <!-- عناصر إضافية للحديقة -->
+    <div class="garden-elements" id="gardenElements"></div>
+
+    <script>
+        // متغيرات التحكم
+        let audioEnabled = false;
+        let backgroundAudio = null;
+        
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random sizes and positions
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const animationDelay = Math.random() * 5;
+                const animationDuration = Math.random() * 4 + 4;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                
+                // Random colors from the rose palette
+                const colors = ['#9A7BC5', '#B7A0FF', '#7A5AC4', '#fffb00', '#7557bb'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = randomColor;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('particles');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = '♥';
+                
+                // Random positions and timing
+                const left = Math.random() * 90 + 5;
+                const animationDelay = Math.random() * 5;
+                const animationDuration = Math.random() * 5 + 8;
+                
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${animationDelay}s`;
+                heart.style.animationDuration = `${animationDuration}s`;
+                
+                // Random heart colors
+                const colors = ['#ff0066', '#ff4d8d', '#ff66b2', '#ff99cc'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = randomColor;
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // إنشاء النجوم في الخلفية
+        function createStars() {
+            const container = document.getElementById('gardenElements');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random positions and sizes
+                const size = Math.random() * 3;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animationDelay = Math.random() * 5;
+                const animationDuration = Math.random() * 4 + 3;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.animationDelay = `${animationDelay}s`;
+                star.style.animationDuration = `${animationDuration}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // تشغيل الموسيقى الخلفية
+        function toggleAudio() {
+            const audioControl = document.getElementById('audioControl');
+            
+            if (!audioEnabled) {
+                // تشغيل الصوت
+                if (!backgroundAudio) {
+                    backgroundAudio = new Audio('https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-493.mp3');
+                    backgroundAudio.loop = true;
+                }
+                
+                backgroundAudio.play().catch(e => {
+                    console.log("لم يتمكن المتصفح من تشغيل الصوت تلقائياً:", e);
+                });
+                
+                audioControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                audioEnabled = true;
+            } else {
+                // إيقاف الصوت
+                if (backgroundAudio) {
+                    backgroundAudio.pause();
+                }
+                
+                audioControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                audioEnabled = false;
+            }
+        }
+        
+        // Enter the rose experience
+        function enterExperience() {
+            const gateway = document.getElementById('gateway');
+            const flowers = document.getElementById('flowers');
+            const footer = document.querySelector('.footer');
+            const backBtn = document.getElementById('backBtn');
+            
+            // إخفاء واجهة الدخول
+            gateway.classList.add('hidden');
+            footer.classList.add('hidden');
+            
+            // تغيير خلفية الجسم
+            document.body.classList.add('garden-mode');
+            
+            // إظهار الوردة
+            flowers.classList.add('visible');
+            
+            // إظهار زر العودة
+            backBtn.classList.add('visible');
+            
+            // إنشاء النجوم
+            createStars();
+        }
+        
+        // العودة إلى الشاشة الرئيسية
+        function backToMain() {
+            const gateway = document.getElementById('gateway');
+            const flowers = document.getElementById('flowers');
+            const footer = document.querySelector('.footer');
+            const backBtn = document.getElementById('backBtn');
+            
+            // إخفاء الوردة
+            flowers.classList.remove('visible');
+            
+            // إخفاء زر العودة
+            backBtn.classList.remove('visible');
+            
+            // إعادة خلفية الجسم
+            document.body.classList.remove('garden-mode');
+            
+            // إظهار واجهة الدخول مرة أخرى
+            setTimeout(() => {
+                gateway.classList.remove('hidden');
+                footer.classList.remove('hidden');
+            }, 500);
+        }
+        
+        // Show message
+        function showMessage() {
+            document.getElementById('messageContainer').classList.add('visible');
+        }
+        
+        // Hide message
+        function hideMessage() {
+            document.getElementById('messageContainer').classList.remove('visible');
+        }
+        
+        // Initialize effects when page loads
+        window.addEventListener('load', function() {
+            createParticles();
+            createHearts();
+            
+            // إضافة مستمعي الأحداث
+            document.getElementById('enterBtn').addEventListener('click', enterExperience);
+            document.getElementById('messageBtn').addEventListener('click', showMessage);
+            document.getElementById('closeMessage').addEventListener('click', hideMessage);
+            document.getElementById('audioControl').addEventListener('click', toggleAudio);
+            document.getElementById('backBtn').addEventListener('click', backToMain);
+            
+            // تأثير الكتابة للعنوان الفرعي
+            const subtitle = document.querySelector('.subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            subtitle.classList.add('typewriter');
+            
+            setTimeout(() => {
+                subtitle.textContent = originalText;
+                subtitle.style.borderRight = 'none';
+                setTimeout(() => {
+                    subtitle.classList.remove('typewriter');
+                }, 1000);
+            }, 3500);
+        });
+    </script>
+</body>
+</html>
